@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magazin Online - Proiect</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <h1 class="logo">Magazin Online</h1>
+                <ul class="nav-menu">
+                    <li><a href="#home">Acasă</a></li>
+                    <li><a href="#products">Produse</a></li>
+                    <li><a href="#cart">Coș (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="#admin">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="home" class="section">
+            <h2>Bine ați venit la Magazinul Online</h2>
+            <p>Explorați gama noastră de produse de calitate!</p>
+        </section>
+
+        <section id="products" class="section">
+            <h2>Produse Disponibile</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be loaded here from JavaScript -->
+            </div>
+        </section>
+
+        <section id="cart" class="section">
+            <h2>Coșul Meu</h2>
+            <div id="cart-items" class="cart-items">
+                <p>Coșul este gol</p>
+            </div>
+            <div id="cart-total" class="cart-total"></div>
+            <button id="checkout-btn" class="btn btn-primary" style="display: none;">Finalizează Comanda</button>
+        </section>
+
+        <section id="admin" class="section">
+            <h2>Panou Admin</h2>
+            <div class="admin-panel">
+                <h3>Adaugă Produs Nou</h3>
+                <form id="add-product-form">
+                    <input type="text" id="product-name" placeholder="Nume produs" required>
+                    <input type="number" id="product-price" placeholder="Preț" step="0.01" required>
+                    <input type="text" id="product-category" placeholder="Categorie" required>
+                    <input type="number" id="product-stock" placeholder="Stoc" required>
+                    <textarea id="product-description" placeholder="Descriere"></textarea>
+                    <button type="submit" class="btn btn-primary">Adaugă Produs</button>
+                </form>
+
+                <h3>Vizualizare Bază de Date</h3>
+                <button id="show-db-btn" class="btn btn-secondary">Afișează Structura Bazei de Date</button>
+                <div id="db-structure" class="db-structure"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Magazin Online - Proiect Demo cu Structură Bază de Date</p>
+        </div>
+    </footer>
+
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
